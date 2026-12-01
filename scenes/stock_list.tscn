@@ -1,0 +1,729 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/AlibabaPuHuiTi-3-55-Regular.ttf" id="1_font"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/AlibabaPuHuiTi-3-65-Medium.ttf" id="2_medium"]
+
+[sub_resource type="Theme" id="Stock_theme"]
+default_font = ExtResource("1_font")
+
+[sub_resource type="StyleBoxFlat" id="Row_dark"]
+bg_color = Color(0.302, 0.345, 0.365, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="Row_light"]
+bg_color = Color(0.498, 0.580, 0.612, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="Day_track"]
+bg_color = Color(0.19, 0.23, 0.26, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Day_fill"]
+bg_color = Color(0.4, 0.8, 0.72, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Buy_button"]
+bg_color = Color(0.14, 0.33, 0.29, 1)
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="Sell_button"]
+bg_color = Color(0.35, 0.20, 0.23, 1)
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[node name="StockList" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+theme = SubResource("Stock_theme")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.075, 0.09, 0.105, 1)
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 68.0
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Header"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 30
+text = "Stock Market"
+vertical_alignment = 1
+
+[node name="DayIndicator" type="VBoxContainer" parent="Header"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="Day" type="Label" parent="Header/DayIndicator"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Day 1"
+
+[node name="Progress" type="ProgressBar" parent="Header/DayIndicator"]
+custom_minimum_size = Vector2(140, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("Day_track")
+theme_override_styles/fill = SubResource("Day_fill")
+value = 0.0
+show_percentage = false
+
+[node name="IndicatorGap" type="Control" parent="Header"]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Money" type="HBoxContainer" parent="Header"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Glyph" type="Label" parent="Header/Money"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 0.72, 1)
+theme_override_font_sizes/font_size = 28
+text = "＄"
+vertical_alignment = 1
+
+[node name="Balance" type="Label" parent="Header/Money"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 24
+text = "10,000.00"
+vertical_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 90.0
+offset_right = -32.0
+grow_horizontal = 2
+theme_override_constants/separation = 6
+
+[node name="Stock1" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_dark")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock1"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock1/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock1/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Helix Energy"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock1/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock1/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock1/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock2" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_light")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock2"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock2/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock2/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Robert’s Materials"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock2/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock2/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock2/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock3" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_dark")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock3"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock3/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock3/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Clearmax"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock3/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock3/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock3/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock4" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_light")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock4"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock4/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock4/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Ben’s Diner"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock4/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock4/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock4/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock5" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_dark")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock5"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock5/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock5/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Fall"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock5/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock5/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock5/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock6" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_light")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock6"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock6/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock6/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Absolute Cinema"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock6/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock6/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock6/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock7" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_dark")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock7"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock7/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock7/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "LBC"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock7/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock7/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock7/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock8" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_light")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock8"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock8/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock8/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Jakarta"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock8/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock8/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock8/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock9" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_dark")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock9"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock9/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock9/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "Z"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock9/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock9/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock9/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
+
+[node name="Stock10" type="PanelContainer" parent="Rows"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Row_light")
+
+[node name="Inset" type="MarginContainer" parent="Rows/Stock10"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Columns" type="HBoxContainer" parent="Rows/Stock10/Inset"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Company" type="Label" parent="Rows/Stock10/Inset/Columns"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "GoFi"
+vertical_alignment = 1
+
+[node name="Price" type="Label" parent="Rows/Stock10/Inset/Columns"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
+text = "100.00"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Buy" type="Button" parent="Rows/Stock10/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+theme_override_styles/pressed = SubResource("Buy_button")
+text = "Buy"
+
+[node name="Sell" type="Button" parent="Rows/Stock10/Inset/Columns"]
+custom_minimum_size = Vector2(84, 32)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("Sell_button")
+theme_override_styles/hover = SubResource("Sell_button")
+theme_override_styles/pressed = SubResource("Sell_button")
+text = "Sell"
