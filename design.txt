@@ -10,9 +10,9 @@ Stock 9: Z (Social Media)
 Stock 10: GoFi (Brokerage Firm)
 
 News Truth Percentages:
-    -Monday: 75% True, 25% False
-    -Wednesday: 50% True, 50% False
-    -Friday: 25% True, 75% False
+	-Monday: 75% True, 25% False
+	-Wednesday: 50% True, 50% False
+	-Friday: 25% True, 75% False
 
 Real News Content
 - There was a copyright lawsuit with movie theaters, where they did not pay
