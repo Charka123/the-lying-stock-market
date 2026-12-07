@@ -77,21 +77,40 @@ var total_asset_value: int = 0
 
 var net_worth: int = 1000000
 
-# Helper method for initializing iterable nodes
-func init_iterable_nodes(nodes: Array, j: int) -> void:
-	for i: int in range(NUM_STOCKS):
-		nodes.append(
-			$'Rows'.get_child(i).get_child(0).get_child(0).get_child(j)
-		)
+# Opening prices remain fixed throughout the current day.
+var day_open_prices: Array[int] = []
+var daily_amount_labels: Array[Label] = []
+var daily_percent_labels: Array[Label] = []
 
-# Initializes iterable node references
 func init_node_refs() -> void:
-	var list_of_node_lists: Array[Array] = [
-		stock_price_labels, owned_stock_value_labels,
-		delta_owned_stock_value_labels, buy_buttons, sell_buttons
-	]
-	for i: int in range(list_of_node_lists.size()):
-		init_iterable_nodes(list_of_node_lists[i], i + 1)
+	day_open_prices.assign(stock_prices)
+	for row: Node in $Rows.get_children():
+		var columns: Node = row.get_node("Inset/Columns")
+		stock_price_labels.append(columns.get_node("Price"))
+		owned_stock_value_labels.append(columns.get_node("ValueOwned"))
+		delta_owned_stock_value_labels.append(columns.get_node("Change"))
+		buy_buttons.append(columns.get_node("Buy"))
+		sell_buttons.append(columns.get_node("Sell"))
+		daily_amount_labels.append(columns.get_node("DailyChange/Amount"))
+		daily_percent_labels.append(columns.get_node("DailyChange/Percent"))
+
+func update_daily_change(i: int) -> void:
+	var delta: int = stock_prices[i] - day_open_prices[i]
+	var percent: float = 100.0 * delta / day_open_prices[i] if day_open_prices[i] > 0 else 0.0
+	var color: Color = Color(0.83, 0.86, 0.89, 1)
+	var glyph: String = "—"
+	var sign_prefix: String = ""
+	if delta > 0:
+		color = Color(0.35, 0.85, 0.55, 1)
+		glyph = "▲"
+		sign_prefix = "+"
+	elif delta < 0:
+		color = Color(1, 0.4, 0.4, 1)
+		glyph = "▼"
+	daily_amount_labels[i].text = "%s %s%s" % [glyph, sign_prefix, cents_to_str(delta, true)]
+	daily_percent_labels[i].text = "%s%.2f%%" % [sign_prefix, percent]
+	for label: Label in [stock_price_labels[i], daily_amount_labels[i], daily_percent_labels[i]]:
+		label.add_theme_color_override("font_color", color)
 
 func set_total_cost() -> void:
 	$'BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset/TotalCost'.text = '(%s)' % cents_to_str(buy_sell_incr * stock_prices[lock_idx], true)
@@ -110,8 +129,11 @@ func set_buy_sell_incr(toggled_on: bool) -> void:
 		set_total_cost()
 
 func buy_sell(action: Action, i: int) -> void:
+	if $BreakingNews.visible:
+		return
 	curr_action = action
 	lock_idx = i
+	get_tree().paused = true
 	$'Background/Price'.visible = false
 	$'Background/ValueOwned'.visible = false
 	$'Rows'.visible = false
@@ -125,8 +147,11 @@ func buy_sell(action: Action, i: int) -> void:
 		buy_sell_button.text = 'Buy'
 	else:
 		buy_sell_button.text = 'Sell'
-	buy_sell_incr = 0
-	$'BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset2/Quantity'.text = '0'
+	var action_style: StyleBox = buy_buttons[i].get_theme_stylebox("normal") if action == Action.BUY else sell_buttons[i].get_theme_stylebox("normal")
+	for state: String in ["normal", "hover", "pressed"]:
+		buy_sell_button.add_theme_stylebox_override(state, action_style)
+	buy_sell_incr = num_stocks_owned[i] if action == Action.SELL else 0
+	$'BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset2/Quantity'.text = str(buy_sell_incr)
 	set_total_cost()
 
 func decr_buy_sell_incr() -> void:
@@ -159,6 +184,7 @@ func max_buy_sell_incr() -> void:
 	set_total_cost()
 
 func exit_buy_sell() -> void:
+	get_tree().paused = false
 	lock_idx = -1
 	$'Background/Price'.visible = true
 	$'Background/ValueOwned'.visible = true
@@ -194,8 +220,24 @@ func market() -> void:
 	$'Rows'.visible = true
 	$'News'.visible = false
 
+func show_news_popup() -> void:
+	$BreakingNews.show()
+	$NewsBackdrop.show()
+	get_tree().paused = true
+	for button: Button in buy_buttons + sell_buttons:
+		button.disabled = true
+	$Rows.process_mode = Node.PROCESS_MODE_DISABLED
+	$Navigation.process_mode = Node.PROCESS_MODE_DISABLED
+	$BreakingNews/VBoxContainer/HBoxContainer/Button.grab_focus()
+
 func close_news() -> void:
-	$'BreakingNews'.visible = false
+	$BreakingNews.hide()
+	$NewsBackdrop.hide()
+	for button: Button in buy_buttons + sell_buttons:
+		button.disabled = false
+	$Rows.process_mode = Node.PROCESS_MODE_INHERIT
+	$Navigation.process_mode = Node.PROCESS_MODE_INHERIT
+	get_tree().paused = lock_idx != -1
 
 # Initializes button interactions
 func init_buttons() -> void:
@@ -300,6 +342,7 @@ func set_stock_prices() -> void:
 		
 		# Set the stock price data in the GUI.
 		stock_price_labels[i].text = cents_to_str(stock_prices[i], false)
+		update_daily_change(i)
 		owned_stock_value_labels[i].text = "%s (%d)" % [cents_to_str(stock_prices[i] * num_stocks_owned[i], false), num_stocks_owned[i]]
 		if amount_invested[i] != 0:
 			delta_owned_stock_value_labels[i].text = "%s (%.2f%%)" % [cents_to_str(stock_prices[i] * num_stocks_owned[i] - amount_invested[i], true), 100 * (float(stock_prices[i]) * num_stocks_owned[i] / amount_invested[i] - 1)]
@@ -333,16 +376,18 @@ func render_news() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# Keep the trade controls responsive while the simulation timer is paused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	init_node_refs()
 	init_buttons()
 	while(true):
-		await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(1.0, false).timeout
 		if not is_day_completed():
 			incr_progress()
 			set_stock_prices()
 			render_news()
 			if get_progress() == 30:
-				$'BreakingNews'.visible = true
+				show_news_popup()
 				$'BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer/Label'.text = sources[0]
 				$'BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer2/Label'.text = news_messages[0]
 				bias = [0.5, 0.5, 0.5, 0.5, 0.5, -2.0, 0.5, 0.5, 0.5, 0.5]
@@ -350,20 +395,20 @@ func _ready() -> void:
 				bias = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 			if get_progress() == 90:
 				bias = [0.5, 0.5, 0.5, -2.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
-				$'BreakingNews'.visible = true
+				show_news_popup()
 				$'BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer/Label'.text = sources[1]
 				$'BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer2/Label'.text = news_messages[1]
 			if get_progress() == 120:
 				bias = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 			if get_progress() == 150:
 				bias = [0.5, 0.5, 0.5, 0.5, -2.0, 0.5, -0.5, 0.5, -3.0, 0.5]
-				$'BreakingNews'.visible = true
+				show_news_popup()
 				$'BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer/Label'.text = sources[2]
 				$'BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer2/Label'.text = news_messages[2]
 			if get_progress() == 195:
 				bias = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 			if get_progress() == 240:
-				$'BreakingNews'.visible = true
+				show_news_popup()
 				$'BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer/Label'.text = sources[3]
 				$'BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer2/Label'.text = news_messages[3]
 
