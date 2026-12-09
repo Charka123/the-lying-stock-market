@@ -1,0 +1,35 @@
+Real News:
+1. Movie Theaters Sued for Copyright Infringement Over Insufficient Licensing Fees
+Effects: Absolute Cinema -1% per second for 10 seconds
+2. Tech Giants Brace for Rising Costs as Chip Supplies Tighten
+Effects: Fall -1~2% per second for 10 seconds
+3. Health Officials Investigate Restaurants Over Contaminated Meat Allegations
+Effects: Ben's Diner -3% for the first 2 seconds, then -1% for the next 8 seconds
+4. Government Cracks Down on Teen Social Media Use with New Restrictions
+Effects: Fall -0.5% for 5 seconds, Z -1~2% for 10 seconds
+5. Expanding Solar Networks Strengthen Power Grid Against Summer Blackouts
+Effects: Helix Energy +1~2% for 10 seconds
+6. Broadcast and Cable Networks Celebrate Surprise Ratings Revival Across Key Demographics
+Effects: LBC +1~2% for 10 seconds, Fall -0.5% for 5 seconds
+7. Easing Interest Rates and Fresh Incentives Spark Renewed Wave of New-Car Buyers
+Effects: Jakarta +1~2% for 10 seconds
+8. Breakthrough in Ultra-Light, Recyclable Alloys Sparks New Boom for Materials Producers
+Effects: Robert's Materials +1~2% for 10 seconds
+9. Regulators Tighten Drug Approval Standards
+Effects: Clearmax -1~2% for 8 seconds
+10. Dining Out and Cinema Attendance Remain Stable Amid Changing Entertainment Budgets
+Effects: No Effects
+11. Global Smartphone and PC Shipments Level Off Amid Balanced Consumer Demand
+Effects: No Effects
+12. Higher Market Volatility Fuels Surge in Trading Commissions and Brokerage Profits
+Effects: GoFi +1~2% for 10 seconds
+13. Moviegoers Flock to IMAX and Premium Large-Format Screens, Boosting Theater Margins
+Effects: Absolute Cinema +1~2% for 10 seconds
+14. Easing Supply Chain Pressures and Strong Retail Demand Drive Record Profits for Gadget Giants
+Effects: Fall +1~2% for 10 seconds
+15. Younger Audiences Abandon Legacy News Sites in Favor of Creator-Driven Social Feeds
+Effects: Z +1% for 10 seconds, LBC -1~2% for 10 seconds
+
+
+
+
