@@ -30,6 +30,62 @@ Effects: Fall +1~2% for 10 seconds
 15. Younger Audiences Abandon Legacy News Sites in Favor of Creator-Driven Social Feeds
 Effects: Z +1% for 10 seconds, LBC -1~2% for 10 seconds
 
+Fake News (All Opposite):
+Difficulty 1:
+1. PANIC IN SILICON VALLEY: Experts Warn We Have 48 Hours Left of Microchips!
+Effects: Opposite of Real #2
+2. Scientists Found That Raising Gas Prices Are Causing Wars, Not Other Way Around
+Effects: Opposite of (Helix Energy +1~2% for 10 seconds)
+3. SHOCKING: 99% of the Planet Watched TV Last Night—And Streaming Giants Are in Total Panic!
+Effects: Opposite of Real #6
+4. The World Is Running Out of Concrete—And Global Leaders Are Secretly Building a Mega-City!
+Effects: Opposite of Real #8
+5. AUTOMAKERS ARE FURIOUS: This Secret 500-Mile Battery Charges in 4 Seconds—And Big Oil Doesn't Want You to Know!
+Effects: Opposite of Real #7
+6. Nobody Left Their House for 90 Days Straight—And Restaurants Are Hiding the Truth!
+Effects: Ben's Diner +1~2% for 10 seconds
+7. GEN Z IS GETTING RICH OVERNIGHT: This Controversial New App Turns $5 Into a Fortune While Wall Street Panics!
+Effects: Opposite of Real #12
+8. DO NOT BUY A MOVIE TICKET: The Secret Subscription Loophole Letting Moviegoers Live Inside Theaters Forever!
+Effects: Opposite of Real #13
+
+Difficulty 2:
+1. Why the "Microchip Shortage" Is Actually a Plot to Make You Buy a New Phone
+Effects: Opposite of Real #2
+2. TV Executives Celebrate Record Viewership Before Realizing Nielsen Box Was Left Inside a Sports Bar
+Effects: Opposite of Real #6
+3. Construction CEOs Admit They Only Pushed for Global Infrastructure Bill Because They Had Too Much Extra Gravel Sitting Around
+Effects: Opposite of Real #8
+4. Scientists Unveil Revolutionary New EV Battery That Still Somehow Drops to 2% the Second You Unplug It
+Effects: Opposite of Real #7
+5. Nation’s Restaurants and Movie Theaters Celebrate Quarter Where Exactly the Same 14 People Showed Up Every Day
+Effects: Opposite of Difficulty 1 #6
+6. The Hidden Algorithm Inside This New Trading App That Quietly Transfers Boomer Retirement Funds to Teenagers
+Effects: Opposite of Real #12
+7. Movie Theater Subscriptions Skyrocket After Exhausted Parents Realize Air-Conditioned Cinemas Are Cheaper Than Daycare
+Effects: Opposite of Real #13
+8. Why Everyone Suddenly Stopped Rushing to Buy New Phones and Laptops
+Effects: Opposite of (Fall -1% for 10%)
+9. Regulators Just Changed One Crucial Rule—And Biotech Stocks Are Paying the Price
+Effects: Opposite of Real #9
+10. Automakers Are Suddenly Flooding Lots with New Cars Again
+Effects: Opposite of Real #7
+11. Everyone Said Traditional Journalism Was Dying—Then This Surprising New Trend Changed Everything
+Effects: Opposite of (LBC +1~2% for 10 seconds)
+12. Biotech Stocks Are Soaring on a New Bio-Based Discovery—While Traditional Materials Makers Scramble to Adapt
+Effects: Opposite of (Clearmax +1~2%, Robert's Materials -1~2%)
+13. A New Wave of Strict Regulations Just Hit Two Massive Industries at Once—And Automakers and Social Giants Are Feeling the Pain
+Effects: Opposite of (Z -1~2%, Jakarta -1~2%)
+
+Difficulty 3:
+1. Consumer Electronics Makers Focus on Incremental AI Updates and Battery Efficiency in New Lineups
+Effects: Fall ++
+2. Dinner-and-a-Movie Concepts Expand as Eateries and Cinemas Explore Shared Foot Traffic
+Effects: Ben's Diner ++, Absolute Cinema ++
+3. Sweeping Drug Price Caps Threaten R&D Budgets Across the Biomedical Sector
+Effects: Clearmax --
+4. Ad Dollars Follow Eyeballs as Traditional TV Ratings Post Strongest Quarter Since 2020
+Effects: LBC ++
 
 
 
