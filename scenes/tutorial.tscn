@@ -4,6 +4,9 @@
 [ext_resource type="Script" path="res://scenes/tutorial.gd" id="2_cynvo"]
 [ext_resource type="FontFile" uid="uid://carfk5d3lmjf8" path="res://assets/fonts/AlibabaPuHuiTi-3-65-Medium.ttf" id="2_medium"]
 
+[ext_resource type="Texture2D" path="res://assets/characters/NPC.png" id="4_artie"]
+[ext_resource type="Shader" path="res://scenes/tutorial_spotlight.gdshader" id="5_spotlight"]
+
 [sub_resource type="Theme" id="Stock_theme"]
 default_font = ExtResource("1_font")
 
@@ -141,6 +144,37 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_left = 10
 corner_radius_bottom_right = 10
+
+[sub_resource type="ShaderMaterial" id="Spotlight_material"]
+shader = ExtResource("5_spotlight")
+
+[sub_resource type="StyleBoxFlat" id="Speech_panel"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+bg_color = Color(0.19, 0.24, 0.28, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.8, 0.72, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+
+[sub_resource type="StyleBoxFlat" id="Highlight_style"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.8, 0.72, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
 
 [node name="Tutorial" type="Control"]
 layout_mode = 3
@@ -628,5 +662,97 @@ theme_override_styles/normal = SubResource("Trade_control")
 theme_override_styles/hover = SubResource("Trade_summary")
 text = "←"
 tooltip_text = "←"
+
+[node name="Welcome" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Welcome"]
+material = SubResource("Spotlight_material")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Highlight" type="Panel" parent="Welcome"]
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Highlight_style")
+
+[node name="Artie" type="TextureRect" parent="Welcome"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -400.0
+offset_right = 336.0
+mouse_filter = 2
+texture = ExtResource("4_artie")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Tail" type="Polygon2D" parent="Welcome"]
+position = Vector2(354, 494)
+polygon = PackedVector2Array(0, -12, -34, 18, 0, 12)
+color = Color(0.19, 0.24, 0.28, 1)
+
+[node name="Bubble" type="PanelContainer" parent="Welcome"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 354.0
+offset_top = -280.0
+offset_right = -100.0
+offset_bottom = -56.0
+theme_override_styles/panel = SubResource("Speech_panel")
+
+[node name="Content" type="VBoxContainer" parent="Welcome/Bubble"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Name" type="Label" parent="Welcome/Bubble/Content"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+theme_override_colors/font_color = Color(0.4, 0.8, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "Artie"
+
+[node name="Speech" type="Label" parent="Welcome/Bubble/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Controls" type="HBoxContainer" parent="Welcome/Bubble/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Progress" type="Label" parent="Welcome/Bubble/Content/Controls"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.77, 0.81, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Back" type="Button" parent="Welcome/Bubble/Content/Controls"]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Buy_button")
+text = "Back"
+
+[node name="Next" type="Button" parent="Welcome/Bubble/Content/Controls"]
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Buy_button")
+text = "Next"
 
 [connection signal="pressed" from="MenuButton" to="." method="_on_back_pressed"]
