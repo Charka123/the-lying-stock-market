@@ -86,7 +86,7 @@ anchor_bottom = 0.5
 offset_left = -160.0
 offset_top = -60.0
 offset_right = 160.0
-offset_bottom = 152.0
+offset_bottom = 228.0
 theme_override_constants/separation = 16
 
 [node name="NewSession" type="Button" parent="Buttons"]
@@ -101,6 +101,11 @@ text = "Load"
 disabled = true
 tooltip_text = "No save system available yet"
 
+[node name="Tutorial" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+text = "Tutorial"
+
 [node name="Exit" type="Button" parent="Buttons"]
 custom_minimum_size = Vector2(320, 60)
 layout_mode = 2
@@ -108,3 +113,5 @@ text = "Exit"
 
 [connection signal="pressed" from="Buttons/NewSession" to="." method="_on_new_session_pressed"]
 [connection signal="pressed" from="Buttons/Exit" to="." method="_on_exit_pressed"]
+
+[connection signal="pressed" from="Buttons/Tutorial" to="." method="_on_tutorial_pressed"]

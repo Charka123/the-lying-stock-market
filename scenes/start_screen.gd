@@ -23,3 +23,7 @@ func _on_load_pressed() -> void:
 	get_tree().set_meta("session_to_load", state)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/stock_list.tscn")
+
+func _on_tutorial_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/tutorial.tscn")
