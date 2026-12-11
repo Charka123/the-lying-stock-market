@@ -1792,4 +1792,71 @@ text = "Movie Theaters Sued for Copyright Infringement Over Insufficient Licensi
 vertical_alignment = 1
 autowrap_mode = 3
 
+[node name="MenuButton" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -60.0
+offset_right = -32.0
+offset_bottom = -16.0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "☰"
+tooltip_text = "Session menu"
+
+[node name="SessionMenu" type="PopupPanel" parent="."]
+size = Vector2i(380, 330)
+exclusive = true
+popup_window = true
+theme_override_styles/panel = SubResource("Trade_panel")
+
+[node name="Options" type="VBoxContainer" parent="SessionMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 28.0
+offset_right = -28.0
+offset_bottom = -28.0
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="SessionMenu/Options"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+theme_override_font_sizes/font_size = 26
+text = "Session menu"
+
+[node name="Save" type="Button" parent="SessionMenu/Options"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "Save"
+
+[node name="Exit" type="Button" parent="SessionMenu/Options"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "Exit to Start Screen"
+
+[node name="Resume" type="Button" parent="SessionMenu/Options"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "Resume"
+
+[node name="Status" type="Label" parent="SessionMenu/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
 [connection signal="editing_toggled" from="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset2/Quantity" to="." method="set_buy_sell_incr"]

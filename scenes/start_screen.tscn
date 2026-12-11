@@ -1,0 +1,110 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scenes/start_screen.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/fonts/AlibabaPuHuiTi-3-55-Regular.ttf" id="2_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/AlibabaPuHuiTi-3-65-Medium.ttf" id="3_medium"]
+
+[sub_resource type="StyleBoxFlat" id="Button_normal"]
+bg_color = Color(0.19, 0.24, 0.28, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="Button_hover"]
+bg_color = Color(0.24, 0.31, 0.35, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="Button_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.8, 0.72, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="Theme" id="Menu_theme"]
+default_font = ExtResource("2_font")
+default_font_size = 22
+Button/colors/font_color = Color(0.96, 0.96, 0.96, 1)
+Button/colors/font_hover_color = Color(0.96, 0.96, 0.96, 1)
+Button/colors/font_focus_color = Color(0.96, 0.96, 0.96, 1)
+Button/colors/font_disabled_color = Color(0.43, 0.48, 0.52, 1)
+Button/styles/normal = SubResource("Button_normal")
+Button/styles/hover = SubResource("Button_hover")
+Button/styles/pressed = SubResource("Button_normal")
+Button/styles/disabled = SubResource("Button_normal")
+Button/styles/focus = SubResource("Button_focus")
+
+[node name="StartScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Menu_theme")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.075, 0.09, 0.105, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 48.0
+offset_top = 100.0
+offset_right = -48.0
+offset_bottom = 200.0
+theme_override_fonts/font = ExtResource("3_medium")
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+text = "The Strange Stock Market"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -60.0
+offset_right = 160.0
+offset_bottom = 152.0
+theme_override_constants/separation = 16
+
+[node name="NewSession" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+text = "New Session"
+
+[node name="Load" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+text = "Load"
+disabled = true
+tooltip_text = "No save system available yet"
+
+[node name="Exit" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+text = "Exit"
+
+[connection signal="pressed" from="Buttons/NewSession" to="." method="_on_new_session_pressed"]
+[connection signal="pressed" from="Buttons/Exit" to="." method="_on_exit_pressed"]

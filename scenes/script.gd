@@ -1,5 +1,7 @@
 extends Control
 
+const SessionSave = preload("res://scenes/session_save.gd")
+
 var is_news: bool = false
 
 var sources: Array[String] = [
@@ -111,6 +113,42 @@ func update_daily_change(i: int) -> void:
 	daily_percent_labels[i].text = "%s%.2f%%" % [sign_prefix, percent]
 	for label: Label in [stock_price_labels[i], daily_amount_labels[i], daily_percent_labels[i]]:
 		label.add_theme_color_override("font_color", color)
+
+func open_session_menu() -> void:
+	if lock_idx != -1 or $BreakingNews.visible:
+		return
+	$SessionMenu.popup_centered()
+	$SessionMenu/Options/Status.text = ""
+	get_tree().paused = true
+
+func close_session_menu() -> void:
+	get_tree().paused = lock_idx != -1 or $BreakingNews.visible
+
+func save_session() -> void:
+	var state: Dictionary = {
+		"version": 1, "money": money, "progress": get_progress(),
+		"stock_prices": stock_prices, "num_stocks_owned": num_stocks_owned,
+		"amount_invested": amount_invested, "bias": bias,
+		"day_open_prices": day_open_prices, "is_news": is_news,
+	}
+	var error: Error = SessionSave.write(state)
+	$SessionMenu/Options/Status.text = "Session saved." if error == OK else "Could not save session. Please try again."
+
+func exit_to_start() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/start_screen.tscn")
+
+func restore_session(state: Dictionary) -> void:
+	stock_prices.assign(state.stock_prices)
+	num_stocks_owned.assign(state.num_stocks_owned)
+	amount_invested.assign(state.amount_invested)
+	bias.assign(state.bias)
+	day_open_prices.assign(state.day_open_prices)
+	money = int(state.money)
+	$Header/DayIndicator/Progress.value = state.progress
+	set_stock_prices(false)
+	if state.get("is_news", false):
+		news()
 
 func set_total_cost() -> void:
 	$'BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset/TotalCost'.text = '(%s)' % cents_to_str(buy_sell_incr * stock_prices[lock_idx], true)
@@ -323,7 +361,7 @@ func get_net_worth() -> int:
 	return money + total_asset_value
 
 # Sets the stock prices for the current second.
-func set_stock_prices() -> void:
+func set_stock_prices(advance_prices: bool = true) -> void:
 	for i: int in range(NUM_STOCKS):
 		# Check if we are in the process of buying or selling a stock. If so,
 		# do not change the price of the stock and loop to the next one.
@@ -336,9 +374,10 @@ func set_stock_prices() -> void:
 		var r: float = randf() * 0.02 - 0.01
 		
 		# Set the internal stock price data.
-		stock_prices[i] = int(
-			stock_prices[i] * (1 + r + bias[i] / 100)
-		)
+		if advance_prices:
+			stock_prices[i] = int(
+				stock_prices[i] * (1 + r + bias[i] / 100)
+			)
 		
 		# Set the stock price data in the GUI.
 		stock_price_labels[i].text = cents_to_str(stock_prices[i], false)
@@ -380,6 +419,15 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	init_node_refs()
 	init_buttons()
+	$MenuButton.pressed.connect(open_session_menu)
+	$SessionMenu.popup_hide.connect(close_session_menu)
+	$SessionMenu/Options/Save.pressed.connect(save_session)
+	$SessionMenu/Options/Exit.pressed.connect(exit_to_start)
+	$SessionMenu/Options/Resume.pressed.connect($SessionMenu.hide)
+	if get_tree().has_meta("session_to_load"):
+		var state: Dictionary = get_tree().get_meta("session_to_load")
+		get_tree().remove_meta("session_to_load")
+		restore_session(state)
 	while(true):
 		await get_tree().create_timer(1.0, false).timeout
 		if not is_day_completed():
