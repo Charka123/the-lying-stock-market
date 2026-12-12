@@ -6,6 +6,8 @@
 
 [ext_resource type="AudioStream" path="res://assets/gamesound1.mp3" id="trade_sound"]
 
+[ext_resource type="Script" path="res://scenes/background_music.gd" id="background_music"]
+
 [sub_resource type="Theme" id="Stock_theme"]
 default_font = ExtResource("1_font")
 
@@ -1864,5 +1866,9 @@ autowrap_mode = 3
 [node name="TradeSound" type="AudioStreamPlayer" parent="."]
 process_mode = 3
 stream = ExtResource("trade_sound")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+script = ExtResource("background_music")
 
 [connection signal="editing_toggled" from="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset2/Quantity" to="." method="set_buy_sell_incr"]
