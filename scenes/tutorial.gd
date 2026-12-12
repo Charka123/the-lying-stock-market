@@ -1,5 +1,9 @@
 extends Control
 
+const UISound = preload("res://scenes/ui_sound.gd")
+const NEWS_SOUND = preload("res://assets/gamesound2.mp3")
+const CLICK_SOUND = preload("res://assets/gamesound3.mp3")
+
 # Guided tutorial with Stock A trading and a scripted market reaction.
 const QUANTITY_PATH = "Trade/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset2/Quantity"
 const CONFIRM_PATH = "Trade/Rows/BuySellColumns/Inset2/BuySellCancel/Inset/BuySell"
@@ -76,6 +80,10 @@ const FIRST_NEWS_DIALOGUE: Array[String] = [
 ]
 
 func _ready() -> void:
+	# Connect audio before actions so final dialogue buttons can change scenes.
+	for control: Node in $Welcome/Bubble/Content/Controls.get_children():
+		if control is Button:
+			control.pressed.connect(_play_dialogue_click)
 	$Rows/Stock1/Inset/Columns/Buy.focus_mode = Control.FOCUS_ALL
 	$Rows/Stock1/Inset/Columns/Sell.focus_mode = Control.FOCUS_ALL
 	$Welcome/Bubble/Content/Controls/Next.pressed.connect(_next_step)
@@ -173,6 +181,7 @@ func _start_news_delay() -> void:
 	news_delay.tween_callback(_show_first_news)
 
 func _show_first_news() -> void:
+	UISound.play(get_tree(), NEWS_SOUND)
 	news_open = true
 	news_dialogue_step = 0
 	$NewsBackdrop.show()
@@ -201,6 +210,7 @@ func _show_news_dialogue() -> void:
 func _close_first_news() -> void:
 	if not news_open:
 		return
+	_play_dialogue_click()
 	news_open = false
 	if active_stock == 1:
 		_close_second_news()
@@ -371,6 +381,7 @@ func _confirm_trade() -> void:
 		cash -= total
 		invested += total
 		total_purchase_cost[active_stock] += total
+	$TradeSound.play()
 	_close_trade()
 	_refresh_portfolio()
 	$Welcome.hide()
@@ -559,3 +570,6 @@ func _start_new_session() -> void:
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/start_screen.tscn")
+
+func _play_dialogue_click() -> void:
+	UISound.play(get_tree(), CLICK_SOUND)

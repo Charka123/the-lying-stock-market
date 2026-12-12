@@ -1,5 +1,9 @@
 extends Control
 
+const UISound = preload("res://scenes/ui_sound.gd")
+const NEWS_SOUND = preload("res://assets/gamesound2.mp3")
+const CLICK_SOUND = preload("res://assets/gamesound3.mp3")
+
 const SessionSave = preload("res://scenes/session_save.gd")
 
 var is_news: bool = false
@@ -231,15 +235,21 @@ func exit_buy_sell() -> void:
 	$'BuySell'.visible = false
 
 func confirm_buy_sell() -> void:
+	if lock_idx < 0 or buy_sell_incr <= 0:
+		return
+	if curr_action == Action.SELL and buy_sell_incr > num_stocks_owned[lock_idx]:
+		return
 	if curr_action == Action.BUY and buy_sell_incr * stock_prices[lock_idx] <= money:
 		money -= buy_sell_incr * stock_prices[lock_idx]
 		num_stocks_owned[lock_idx] += buy_sell_incr
 		amount_invested[lock_idx] += buy_sell_incr * stock_prices[lock_idx]
+		$TradeSound.play()
 		exit_buy_sell()
 	elif curr_action == Action.SELL:
 		money += buy_sell_incr * stock_prices[lock_idx]
 		amount_invested[lock_idx] = int(amount_invested[lock_idx] * (1 - float(buy_sell_incr) / num_stocks_owned[lock_idx]))
 		num_stocks_owned[lock_idx] -= buy_sell_incr
+		$TradeSound.play()
 		exit_buy_sell()
 
 func news() -> void:
@@ -259,6 +269,7 @@ func market() -> void:
 	$'News'.visible = false
 
 func show_news_popup() -> void:
+	UISound.play(get_tree(), NEWS_SOUND)
 	$BreakingNews.show()
 	$NewsBackdrop.show()
 	get_tree().paused = true
@@ -269,6 +280,8 @@ func show_news_popup() -> void:
 	$BreakingNews/VBoxContainer/HBoxContainer/Button.grab_focus()
 
 func close_news() -> void:
+	if $BreakingNews.visible:
+		UISound.play(get_tree(), CLICK_SOUND)
 	$BreakingNews.hide()
 	$NewsBackdrop.hide()
 	for button: Button in buy_buttons + sell_buttons:
