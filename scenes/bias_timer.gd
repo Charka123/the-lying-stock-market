@@ -11,7 +11,6 @@ static func execute(i: int) -> void:
 	message_idx = globals.news[i][3]
 	
 	if curr_truth_value == globals.SourceType.TRUE:
-		print('hi')
 		match message_idx:
 			0, 1, 2, 4, 6, 7, 11, 12, 13:
 				timer_1 = 10
@@ -27,7 +26,6 @@ static func execute(i: int) -> void:
 				timer_1 = 10
 				timer_2 = 10
 	else:
-		print('hi')
 		match message_idx:
 			0, 1, 3, 4, 5, 6, 7:
 				timer_1 = 10
