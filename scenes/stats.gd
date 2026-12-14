@@ -5,6 +5,10 @@ class_name stats
 # Cash in cents.
 static var cash: int = 1000000
 
+# Realized results for the current day, retained after a position is sold.
+static var day_realized_profit: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+static var day_sold_cost: Array[int] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
 # Total value of assets in cents.
 static var total_asset_value: int = 0
 
@@ -60,3 +64,18 @@ static func set_stock_prices(advance_prices: bool = true) -> void:
 		
 		total_change_amounts[i] = value_stocks_owned[i] - amount_invested[i]
 		total_change_percentages[i] = 100 * (float(globals.stock_prices[i]) * stats.num_stocks_owned[i] / stats.amount_invested[i] - 1) if stats.amount_invested[i] != 0 else 0.0
+
+static func reset_session() -> void:
+	day_realized_profit.fill(0)
+	day_sold_cost.fill(0)
+	cash = 1000000
+	total_asset_value = 0
+	num_stocks_owned.fill(0)
+	value_stocks_owned.fill(0)
+	amount_invested.fill(0)
+	total_change_amounts.fill(0)
+	total_change_percentages.fill(0.0)
+	curr_stock_idx = -1
+	buy_sell_incr = 0
+	total_cost = 0
+	is_news = false

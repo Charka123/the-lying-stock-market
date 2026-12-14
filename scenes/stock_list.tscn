@@ -115,6 +115,24 @@ bg_color = Color(0.3019608, 0.34509805, 0.3647059, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dudgn"]
 
+[sub_resource type="StyleBoxFlat" id="DaySummary_background"]
+bg_color = Color(0.075, 0.09, 0.105, 1)
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+
+[sub_resource type="StyleBoxFlat" id="DaySummary_section"]
+bg_color = Color(0.19, 0.24, 0.28, 1)
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
 [node name="StockList" type="Control" unique_id=296837765]
 layout_mode = 3
 anchors_preset = 15
@@ -1973,3 +1991,339 @@ stream = ExtResource("trade_sound")
 [node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1363755185]
 process_mode = 3
 script = ExtResource("background_music")
+[node name="DayEnd" type="PanelContainer" parent="."]
+visible = false
+process_mode = 3
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("DaySummary_background")
+
+[node name="Options" type="VBoxContainer" parent="DayEnd"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="DayEnd/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Day Summary"
+theme_override_fonts/font = ExtResource("2_medium")
+[node name="Account" type="PanelContainer" parent="DayEnd/Options"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("DaySummary_section")
+[node name="Content" type="VBoxContainer" parent="DayEnd/Options/Account"]
+layout_mode = 2
+theme_override_constants/separation = 6
+[node name="Heading" type="Label" parent="DayEnd/Options/Account/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "ACCOUNT"
+theme_override_colors/font_color = Color(0.4, 0.8, 0.72, 1)
+[node name="Statistics" type="HBoxContainer" parent="DayEnd/Options/Account/Content"]
+layout_mode = 2
+theme_override_constants/separation = 24
+[node name="Cash" type="Label" parent="DayEnd/Options/Account/Content/Statistics"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Liquid cash"
+size_flags_horizontal = 3
+[node name="Assets" type="Label" parent="DayEnd/Options/Account/Content/Statistics"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Value of assets"
+size_flags_horizontal = 3
+[node name="NetWorth" type="Label" parent="DayEnd/Options/Account/Content/Statistics"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Net worth"
+size_flags_horizontal = 3
+[node name="Details" type="HBoxContainer" parent="DayEnd/Options"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+[node name="Stocks" type="PanelContainer" parent="DayEnd/Options/Details"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("DaySummary_section")
+[node name="Content" type="VBoxContainer" parent="DayEnd/Options/Details/Stocks"]
+layout_mode = 2
+theme_override_constants/separation = 6
+[node name="Heading" type="Label" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "STOCK PROFIT / LOSS"
+theme_override_colors/font_color = Color(0.4, 0.8, 0.72, 1)
+[node name="Caption" type="Label" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Profit or loss from shares sold today"
+theme_override_colors/font_color = Color(0.72, 0.77, 0.81, 1)
+[node name="Stock1" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock2" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock3" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock4" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock4"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock4"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock5" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock5"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock5"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock6" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock6"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock6"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock7" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock7"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock7"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock8" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock8"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock8"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock9" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock9"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock9"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="Stock10" type="HBoxContainer" parent="DayEnd/Options/Details/Stocks/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+[node name="Name" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock10"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Stock"
+size_flags_horizontal = 3
+[node name="ProfitLoss" type="Label" parent="DayEnd/Options/Details/Stocks/Content/Stock10"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "$0.00 (0.00%)"
+horizontal_alignment = 2
+[node name="News" type="PanelContainer" parent="DayEnd/Options/Details"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("DaySummary_section")
+[node name="Content" type="VBoxContainer" parent="DayEnd/Options/Details/News"]
+layout_mode = 2
+theme_override_constants/separation = 6
+[node name="Heading" type="Label" parent="DayEnd/Options/Details/News/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "NEWS RESULTS"
+theme_override_colors/font_color = Color(0.4, 0.8, 0.72, 1)
+[node name="News1" type="HBoxContainer" parent="DayEnd/Options/Details/News/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+[node name="Badge" type="PanelContainer" parent="DayEnd/Options/Details/News/Content/News1"]
+layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(66, 30)
+theme_override_styles/panel = SubResource("Buy_button")
+[node name="Text" type="Label" parent="DayEnd/Options/Details/News/Content/News1/Badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "REAL"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_medium")
+[node name="Story" type="Label" parent="DayEnd/Options/Details/News/Content/News1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+custom_minimum_size = Vector2(400, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+[node name="News2" type="HBoxContainer" parent="DayEnd/Options/Details/News/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+[node name="Badge" type="PanelContainer" parent="DayEnd/Options/Details/News/Content/News2"]
+layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(66, 30)
+theme_override_styles/panel = SubResource("Buy_button")
+[node name="Text" type="Label" parent="DayEnd/Options/Details/News/Content/News2/Badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "REAL"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_medium")
+[node name="Story" type="Label" parent="DayEnd/Options/Details/News/Content/News2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+custom_minimum_size = Vector2(400, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+[node name="News3" type="HBoxContainer" parent="DayEnd/Options/Details/News/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+[node name="Badge" type="PanelContainer" parent="DayEnd/Options/Details/News/Content/News3"]
+layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(66, 30)
+theme_override_styles/panel = SubResource("Buy_button")
+[node name="Text" type="Label" parent="DayEnd/Options/Details/News/Content/News3/Badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "REAL"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_medium")
+[node name="Story" type="Label" parent="DayEnd/Options/Details/News/Content/News3"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+custom_minimum_size = Vector2(400, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+[node name="News4" type="HBoxContainer" parent="DayEnd/Options/Details/News/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+[node name="Badge" type="PanelContainer" parent="DayEnd/Options/Details/News/Content/News4"]
+layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(66, 30)
+theme_override_styles/panel = SubResource("Buy_button")
+[node name="Text" type="Label" parent="DayEnd/Options/Details/News/Content/News4/Badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "REAL"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_medium")
+[node name="Story" type="Label" parent="DayEnd/Options/Details/News/Content/News4"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+custom_minimum_size = Vector2(400, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+[node name="News5" type="HBoxContainer" parent="DayEnd/Options/Details/News/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+[node name="Badge" type="PanelContainer" parent="DayEnd/Options/Details/News/Content/News5"]
+layout_mode = 2
+size_flags_vertical = 4
+custom_minimum_size = Vector2(66, 30)
+theme_override_styles/panel = SubResource("Buy_button")
+[node name="Text" type="Label" parent="DayEnd/Options/Details/News/Content/News5/Badge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "REAL"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2_medium")
+[node name="Story" type="Label" parent="DayEnd/Options/Details/News/Content/News5"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+custom_minimum_size = Vector2(400, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+[node name="Actions" type="HBoxContainer" parent="DayEnd/Options"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 16
+[node name="Exit" type="Button" parent="DayEnd/Options/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 48)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "Exit to Start Screen"
+[node name="Continue" type="Button" parent="DayEnd/Options/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 48)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "Continue to Next Day"

@@ -10,6 +10,7 @@ func _ready() -> void:
 	$Buttons/Load.pressed.connect(_on_load_pressed)
 
 func _on_new_session_pressed() -> void:
+	scene_manager.scenes[scene_manager.SceneName.MAIN].start_session()
 	get_tree().paused = false
 	scene_manager.switch_scene(scene_manager.SceneName.MAIN)
 
@@ -21,7 +22,9 @@ func _on_load_pressed() -> void:
 	if state.is_empty():
 		$Buttons/Load.disabled = true
 		return
-	get_tree().set_meta("session_to_load", state)
+	var screen: Control = scene_manager.scenes[scene_manager.SceneName.MAIN]
+	screen.start_session()
+	main_ui.restore_session(state)
 	get_tree().paused = false
 	scene_manager.switch_scene(scene_manager.SceneName.MAIN)
 

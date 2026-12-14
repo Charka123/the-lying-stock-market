@@ -38,6 +38,8 @@ static var session_resume_button: Button
 static var session_status_label: Label
 
 static func init(stock_list: Control) -> void:
+	for labels: Array in [stock_price_labels, daily_amount_labels, daily_percent_labels, stock_owned_labels, total_amount_labels, total_percent_labels, buy_buttons, sell_buttons]:
+		labels.clear()
 	price_label = stock_list.get_node('Background/Price')
 	value_owned_label = stock_list.get_node('Background/ValueOwned')
 	
@@ -139,6 +141,10 @@ static func hide_session_menu() -> void:
 static func save_session() -> void:
 	var state: Dictionary = {
 		"version": 1, "money": stats.cash, "progress": progress_bar.value,
+		"day_realized_profit": stats.day_realized_profit, "day_sold_cost": stats.day_sold_cost,
+		"day": globals.current_day, "news": globals.news, "sources": globals.sources,
+		"timer_1": bias_timer.timer_1, "timer_2": bias_timer.timer_2,
+		"bias_truth": bias_timer.curr_truth_value, "bias_message": bias_timer.message_idx,
 		"stock_prices": globals.stock_prices, "num_stocks_owned": stats.num_stocks_owned,
 		"amount_invested": stats.amount_invested, "bias": globals.bias,
 		"day_open_prices": globals.day_open_prices, "is_news": stats.is_news,
@@ -152,6 +158,37 @@ static func exit_to_start() -> void:
 	scene_manager.switch_scene(scene_manager.SceneName.START)
 
 static func restore_session(state: Dictionary) -> void:
+	stats.day_realized_profit.fill(0)
+	stats.day_sold_cost.fill(0)
+	for key: String in ["day_realized_profit", "day_sold_cost"]:
+		var values = state.get(key, [])
+		if values is Array and values.size() == globals.NUM_STOCKS:
+			var valid: bool = true
+			for value in values:
+				if not value is int:
+					valid = false
+			if valid:
+				if key == "day_realized_profit": stats.day_realized_profit.assign(values)
+				else: stats.day_sold_cost.assign(values)
+	globals.current_day = clampi(int(state.get("day", 1)), 1, globals.TOTAL_DAYS)
+	if state.get("news", []) is Array and state.get("news", []).size() == globals.NUM_NEWS_PANELS:
+		globals.news.assign(state.news)
+	else:
+		globals.generate_day_news()
+	if state.get("sources", {}) is Dictionary and state.get("sources", {}).size() == 5:
+		globals.sources.assign(state.sources)
+		globals.true_sources.clear()
+		globals.half_sources.clear()
+		globals.false_sources.clear()
+		for source: globals.Source in globals.sources:
+			match globals.sources[source]:
+				globals.SourceType.TRUE: globals.true_sources.append(source)
+				globals.SourceType.HALF: globals.half_sources.append(source)
+				globals.SourceType.FALSE: globals.false_sources.append(source)
+	bias_timer.timer_1 = int(state.get("timer_1", 0))
+	bias_timer.timer_2 = int(state.get("timer_2", 0))
+	bias_timer.curr_truth_value = int(state.get("bias_truth", 0))
+	bias_timer.message_idx = int(state.get("bias_message", 0))
 	globals.stock_prices.assign(state.stock_prices)
 	stats.num_stocks_owned.assign(state.num_stocks_owned)
 	stats.amount_invested.assign(state.amount_invested)
@@ -160,5 +197,12 @@ static func restore_session(state: Dictionary) -> void:
 	stats.cash = int(state.money)
 	progress_bar.value = state.progress
 	stats.set_stock_prices(false)
+	update()
+	var screen: Control = rows.get_parent()
+	screen.get_node("Header/DayIndicator/Day").text = "Day %d" % globals.current_day
+	news_ui.reset_day()
+	for i: int in range(globals.NUM_NEWS_PANELS):
+		if progress_bar.value >= globals.NEWS_TIMES[i]:
+			news_ui.update(i)
 	if state.get("is_news", false):
 		signals.main_to_news()

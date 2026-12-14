@@ -41,7 +41,9 @@ static var news: Array[Array] = []
 
 const NUM_STOCKS: int = 10
 const NUM_NEWS_PANELS: int = 5
-const NEWS_TIMES: Array[int] = [1, 2, 3, 4, 5]
+const NEWS_TIMES: Array[int] = [30, 85, 140, 195, 250]
+const TOTAL_DAYS: int = 5
+static var current_day: int = 1
 
 enum Action {BUY, SELL}
 enum Source {A, B, C, D, E}
@@ -49,6 +51,15 @@ enum SourceType {TRUE, HALF, FALSE}
 
 static func init(_tree: SceneTree) -> void:
 	tree = _tree
+	current_day = 1
+	stock_prices.fill(10000)
+	day_open_prices.assign(stock_prices)
+	bias.fill(0.0)
+	daily_change_amounts.fill(0)
+	daily_change_percentages.fill(0.0)
+	true_sources.clear()
+	half_sources.clear()
+	false_sources.clear()
 	
 	# Assign source truth values
 	var truth_values: Array[SourceType] = [SourceType.TRUE, SourceType.TRUE, SourceType.HALF, SourceType.FALSE, SourceType.FALSE]
@@ -68,48 +79,24 @@ static func init(_tree: SceneTree) -> void:
 		else:
 			false_sources.append(source)
 	
-	# Determine which sources and what news get presented during the trading
-	# day. Temporarily hardcoded for Day 1 only. Needs to be revised for Days
-	# 2-5.
-	var rolled_true_indices: Array[int]
-	var rolled_false_indices: Array[int]
+	generate_day_news()
+
+static func generate_day_news() -> void:
+	news.clear()
+	var true_count: int = 3 if current_day == 1 else 1 if current_day == 5 else 2
+	var outcomes: Array[SourceType] = []
 	for i: int in range(4):
-		var entry: Array = [null, null, null, null]
-		if randf_range(0, 1) < 0.25: # False source
-			entry[2] = SourceType.FALSE
-			entry[0] = false_sources[randi_range(0, 1)]
-			var r: int = randi_range(0, 7)
-			while r in rolled_false_indices:
-				r = randi_range(0, 7)
-			rolled_false_indices.append(r)
-			entry[3] = r
-			entry[1] = news_list.fake_messages_1[entry[3]]
-		else: # True source
-			entry[2] = SourceType.TRUE
-			entry[0] = true_sources[randi_range(0, 1)]
-			var r: int = randi_range(0, 14)
-			while r in rolled_true_indices:
-				r = randi_range(0, 14)
-			entry[3] = r
-			entry[1] = news_list.real_messages[entry[3]]
-		news.append(entry)
-	var entry: Array = [null, null, null, null] # Half source
-	entry[0] = half_sources[0]
-	if randf_range(0, 1) < 0.5:
-		entry[2] = SourceType.FALSE
-		var r: int = randi_range(0, 7)
-		while r in rolled_false_indices:
-			r = randi_range(0, 7)
-		rolled_false_indices.append(r)
-		entry[3] = r
-		entry[1] = news_list.fake_messages_1[entry[3]]
-	else:
-		entry[2] = SourceType.TRUE
-		var r: int = randi_range(0, 14)
-		while r in rolled_false_indices:
-			r = randi_range(0, 14)
-		rolled_false_indices.append(r)
-		entry[3] = r
-		entry[1] = news_list.real_messages[entry[3]]
-	news.append(entry)
+		outcomes.append(SourceType.TRUE if i < true_count else SourceType.FALSE)
+	var used_true: Array[int] = []
+	var used_false: Array[int] = []
+	for i: int in range(5):
+		var truth: SourceType = outcomes[i] if i < 4 else SourceType.TRUE if randf() < 0.5 else SourceType.FALSE
+		var source: Source = half_sources[0] if i == 4 else true_sources.pick_random() if truth == SourceType.TRUE else false_sources.pick_random()
+		var messages: Array[String] = news_list.real_messages if truth == SourceType.TRUE else news_list.fake_messages_1
+		var used: Array[int] = used_true if truth == SourceType.TRUE else used_false
+		var index: int = randi_range(0, messages.size() - 1)
+		while index in used:
+			index = randi_range(0, messages.size() - 1)
+		used.append(index)
+		news.append([source, messages[index], truth, index])
 	news.shuffle()

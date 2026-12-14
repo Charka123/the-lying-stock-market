@@ -9,6 +9,8 @@ static var message_labels: Array[Label]
 
 static func init(_root: VBoxContainer) -> void:
 	root = _root
+	source_labels.clear()
+	message_labels.clear()
 	
 	panels.assign(root.get_children())
 	
@@ -25,8 +27,7 @@ static func show() -> void:
 	root.visible = true
 	
 	for i: int in range(globals.NUM_NEWS_PANELS):
-		if main_ui.progress_bar.value >= globals.NEWS_TIMES[i]:
-			panels[i].visible = true
+		panels[i].visible = main_ui.progress_bar.value >= globals.NEWS_TIMES[i]
 	
 	stats.is_news = true
 
@@ -44,3 +45,9 @@ static func update(i: int) -> void:
 			source_labels[i].text = 'Source\nE'
 	
 	message_labels[i].text = globals.news[i][1]
+
+static func reset_day() -> void:
+	for panel: PanelContainer in panels:
+		panel.hide()
+	for label: Label in source_labels + message_labels:
+		label.text = ""

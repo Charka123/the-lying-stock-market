@@ -60,7 +60,11 @@ static func confirm() -> void:
 		signals.buy_sell_to_main()
 	elif stats.curr_action == globals.Action.SELL:
 		stats.cash += stats.buy_sell_incr * globals.stock_prices[stats.curr_stock_idx]
-		stats.amount_invested[stats.curr_stock_idx] = int(stats.amount_invested[stats.curr_stock_idx] * (1 - float(stats.buy_sell_incr) / stats.num_stocks_owned[stats.curr_stock_idx]))
+		var remaining_cost: int = int(stats.amount_invested[stats.curr_stock_idx] * (1 - float(stats.buy_sell_incr) / stats.num_stocks_owned[stats.curr_stock_idx]))
+		var sold_cost: int = stats.amount_invested[stats.curr_stock_idx] - remaining_cost
+		stats.day_sold_cost[stats.curr_stock_idx] += sold_cost
+		stats.day_realized_profit[stats.curr_stock_idx] += stats.buy_sell_incr * globals.stock_prices[stats.curr_stock_idx] - sold_cost
+		stats.amount_invested[stats.curr_stock_idx] = remaining_cost
 		stats.num_stocks_owned[stats.curr_stock_idx] -= stats.buy_sell_incr
 		trade_sound.play()
 		signals.buy_sell_to_main()

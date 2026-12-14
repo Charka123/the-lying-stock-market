@@ -7,6 +7,8 @@ static var curr_truth_value: globals.SourceType
 static var message_idx: int
 
 static func execute(i: int) -> void:
+	timer_1 = 0
+	timer_2 = 0
 	curr_truth_value = globals.news[i][2]
 	message_idx = globals.news[i][3]
 	
