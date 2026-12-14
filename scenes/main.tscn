@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bsj6eeanu0jyw"]
+
+[ext_resource type="Script" uid="uid://cdv1qd4tsnda5" path="res://scenes/_main.gd" id="1_o5qli"]
+
+[node name="Main" type="Control" unique_id=1397860065]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o5qli")
+
+[node name="SceneContainer" type="Control" parent="." unique_id=1940235686]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

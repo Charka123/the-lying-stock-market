@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://3imkivjy72yl"]
 
 [ext_resource type="FontFile" uid="uid://c1dc572dss10f" path="res://assets/fonts/AlibabaPuHuiTi-3-55-Regular.ttf" id="1_font"]
-[ext_resource type="Script" uid="uid://dbarwclg4c2q5" path="res://scenes/script.gd" id="2_cynvo"]
 [ext_resource type="FontFile" uid="uid://carfk5d3lmjf8" path="res://assets/fonts/AlibabaPuHuiTi-3-65-Medium.ttf" id="2_medium"]
+[ext_resource type="Script" uid="uid://cq54ob0jky015" path="res://scenes/breaking_news_ui.gd" id="2_p2yrg"]
+[ext_resource type="Script" uid="uid://bwfxt20ds4reg" path="res://scenes/buy_sell.gd" id="3_qyk53"]
+[ext_resource type="Script" uid="uid://dbarwclg4c2q5" path="res://scenes/main.gd" id="4_cw6yy"]
+[ext_resource type="Script" uid="uid://b6mndoe3tcekw" path="res://scenes/signals.gd" id="5_2eiov"]
+[ext_resource type="Script" uid="uid://b3en44pbvi6tj" path="res://scenes/main_ui.gd" id="5_qyk53"]
+[ext_resource type="Script" uid="uid://bm4owt1pwe3dv" path="res://scenes/background_music.gd" id="background_music"]
+[ext_resource type="AudioStream" uid="uid://rev1ikds4qe3" path="res://assets/gamesound1.mp3" id="trade_sound"]
 
 [sub_resource type="Theme" id="Stock_theme"]
 default_font = ExtResource("1_font")
@@ -71,76 +77,43 @@ corner_radius_top_right = 44
 corner_radius_bottom_right = 44
 corner_radius_bottom_left = 44
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f835u"]
-bg_color = Color(0.49803922, 0.5803922, 0.6117647, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxFlat" id="Trade_panel"]
+content_margin_left = 28.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 28.0
+bg_color = Color(0.19, 0.24, 0.28, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ci5gw"]
-bg_color = Color(0.25882354, 0.2901961, 0.3019608, 1)
+[sub_resource type="StyleBoxFlat" id="Trade_summary"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.302, 0.345, 0.365, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1wsj5"]
-bg_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_emogj"]
-bg_color = Color(0, 0.57254905, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n0dq6"]
-bg_color = Color(0, 0.57254905, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t84ba"]
-bg_color = Color(1, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="Trade_control"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.075, 0.09, 0.105, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_853uu"]
 bg_color = Color(0.3019608, 0.34509805, 0.3647059, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dudgn"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rwo18"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xtxm"]
-bg_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7amis"]
-bg_color = Color(0.26666668, 0.26666668, 0.26666668, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_veibf"]
-bg_color = Color(0.26666668, 0.26666668, 0.26666668, 1)
-
-[sub_resource type="StyleBoxFlat" id="Trade_panel"]
-bg_color = Color(0.19, 0.24, 0.28, 1)
-content_margin_left = 28.0
-content_margin_top = 28.0
-content_margin_right = 28.0
-content_margin_bottom = 28.0
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_left = 10
-corner_radius_bottom_right = 10
-
-[sub_resource type="StyleBoxFlat" id="Trade_summary"]
-bg_color = Color(0.302, 0.345, 0.365, 1)
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 16.0
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_left = 10
-corner_radius_bottom_right = 10
-
-[sub_resource type="StyleBoxFlat" id="Trade_control"]
-bg_color = Color(0.075, 0.09, 0.105, 1)
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_left = 10
-corner_radius_bottom_right = 10
 
 [node name="StockList" type="Control" unique_id=296837765]
 layout_mode = 3
@@ -150,7 +123,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Stock_theme")
-script = ExtResource("2_cynvo")
+script = ExtResource("4_cw6yy")
+
+[node name="BreakingNewsUI" type="Control" parent="." unique_id=137114569]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_p2yrg")
+
+[node name="Buy_Sell" type="Control" parent="." unique_id=1022087899]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_qyk53")
+
+[node name="MainUI" type="Control" parent="." unique_id=1237029049]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_qyk53")
+
+[node name="Signals" type="Control" parent="." unique_id=1292915744]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_2eiov")
 
 [node name="Background" type="ColorRect" parent="." unique_id=714850512]
 layout_mode = 1
@@ -165,18 +162,18 @@ color = Color(0.075, 0.09, 0.105, 1)
 [node name="Price" type="Label" parent="Background" unique_id=1213136201]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 407.0
+offset_left = 479.0
 offset_top = 55.0
-offset_right = 463.0
+offset_right = 542.0
 offset_bottom = 90.0
 theme_override_font_sizes/font_size = 24
 text = "Price"
 
 [node name="ValueOwned" type="Label" parent="Background" unique_id=1651512281]
 layout_mode = 0
-offset_left = 600.0
+offset_left = 713.0
 offset_top = 55.0
-offset_right = 682.0
+offset_right = 797.0
 offset_bottom = 90.0
 theme_override_font_sizes/font_size = 24
 text = "Owned"
@@ -366,28 +363,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock1/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock1/Inset/Columns" unique_id=1600666197]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock1/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock1/Inset/Columns/DailyChange" unique_id=889159998]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock1/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock1/Inset/Columns/DailyChange" unique_id=132975276]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock1/Inset/Columns" unique_id=1639474877]
+[node name="Owned" type="Label" parent="Rows/Stock1/Inset/Columns" unique_id=1639474877]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -396,20 +393,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock1/Inset/Columns" unique_id=932202033]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock1/Inset/Columns" unique_id=1241415724]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock1/Inset/Columns/TotalChange" unique_id=127857763]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock1/Inset/Columns/TotalChange" unique_id=193116089]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock1/Inset/Columns" unique_id=506737240]
 custom_minimum_size = Vector2(84, 32)
@@ -469,28 +472,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock2/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock2/Inset/Columns" unique_id=2104257237]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock2/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock2/Inset/Columns/DailyChange" unique_id=1566037031]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock2/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock2/Inset/Columns/DailyChange" unique_id=1277966427]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock2/Inset/Columns" unique_id=631245667]
+[node name="Owned" type="Label" parent="Rows/Stock2/Inset/Columns" unique_id=631245667]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -499,20 +502,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock2/Inset/Columns" unique_id=1351501057]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock2/Inset/Columns" unique_id=575979925]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock2/Inset/Columns/TotalChange" unique_id=1747175120]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock2/Inset/Columns/TotalChange" unique_id=784807278]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock2/Inset/Columns" unique_id=1865286454]
 custom_minimum_size = Vector2(84, 32)
@@ -572,28 +581,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock3/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock3/Inset/Columns" unique_id=2092978926]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock3/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock3/Inset/Columns/DailyChange" unique_id=755957540]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock3/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock3/Inset/Columns/DailyChange" unique_id=2046473946]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock3/Inset/Columns" unique_id=600945865]
+[node name="Owned" type="Label" parent="Rows/Stock3/Inset/Columns" unique_id=600945865]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -602,20 +611,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock3/Inset/Columns" unique_id=522509694]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock3/Inset/Columns" unique_id=1834648491]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock3/Inset/Columns/TotalChange" unique_id=556521331]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock3/Inset/Columns/TotalChange" unique_id=930200764]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock3/Inset/Columns" unique_id=2062450186]
 custom_minimum_size = Vector2(84, 32)
@@ -675,28 +690,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock4/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock4/Inset/Columns" unique_id=290724776]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock4/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock4/Inset/Columns/DailyChange" unique_id=293636855]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock4/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock4/Inset/Columns/DailyChange" unique_id=62990988]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock4/Inset/Columns" unique_id=1123031546]
+[node name="Owned" type="Label" parent="Rows/Stock4/Inset/Columns" unique_id=1123031546]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -705,20 +720,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock4/Inset/Columns" unique_id=179636431]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock4/Inset/Columns" unique_id=1864992164]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock4/Inset/Columns/TotalChange" unique_id=314141248]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock4/Inset/Columns/TotalChange" unique_id=1212036446]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock4/Inset/Columns" unique_id=1533504633]
 custom_minimum_size = Vector2(84, 32)
@@ -778,28 +799,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock5/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock5/Inset/Columns" unique_id=1099740164]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock5/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock5/Inset/Columns/DailyChange" unique_id=953420324]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock5/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock5/Inset/Columns/DailyChange" unique_id=1493383217]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock5/Inset/Columns" unique_id=1137387629]
+[node name="Owned" type="Label" parent="Rows/Stock5/Inset/Columns" unique_id=1137387629]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -808,20 +829,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock5/Inset/Columns" unique_id=1787071757]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock5/Inset/Columns" unique_id=587765924]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock5/Inset/Columns/TotalChange" unique_id=1620849850]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock5/Inset/Columns/TotalChange" unique_id=910707399]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock5/Inset/Columns" unique_id=1648431763]
 custom_minimum_size = Vector2(84, 32)
@@ -882,28 +909,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock6/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock6/Inset/Columns" unique_id=1059416689]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock6/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock6/Inset/Columns/DailyChange" unique_id=604760791]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock6/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock6/Inset/Columns/DailyChange" unique_id=1567497510]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock6/Inset/Columns" unique_id=1171144874]
+[node name="Owned" type="Label" parent="Rows/Stock6/Inset/Columns" unique_id=1171144874]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -912,20 +939,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock6/Inset/Columns" unique_id=1742498017]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock6/Inset/Columns" unique_id=1317956583]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock6/Inset/Columns/TotalChange" unique_id=155436084]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock6/Inset/Columns/TotalChange" unique_id=1819429515]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock6/Inset/Columns" unique_id=472371780]
 custom_minimum_size = Vector2(84, 32)
@@ -985,28 +1018,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock7/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock7/Inset/Columns" unique_id=1947356762]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock7/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock7/Inset/Columns/DailyChange" unique_id=1117897971]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock7/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock7/Inset/Columns/DailyChange" unique_id=2143190868]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock7/Inset/Columns" unique_id=2106899225]
+[node name="Owned" type="Label" parent="Rows/Stock7/Inset/Columns" unique_id=2106899225]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -1015,20 +1048,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock7/Inset/Columns" unique_id=2101703078]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock7/Inset/Columns" unique_id=1437186606]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock7/Inset/Columns/TotalChange" unique_id=1466100289]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock7/Inset/Columns/TotalChange" unique_id=1043151785]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock7/Inset/Columns" unique_id=763885559]
 custom_minimum_size = Vector2(84, 32)
@@ -1088,28 +1127,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock8/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock8/Inset/Columns" unique_id=156720200]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock8/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock8/Inset/Columns/DailyChange" unique_id=560406804]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock8/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock8/Inset/Columns/DailyChange" unique_id=727505694]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock8/Inset/Columns" unique_id=388821038]
+[node name="Owned" type="Label" parent="Rows/Stock8/Inset/Columns" unique_id=388821038]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -1118,20 +1157,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock8/Inset/Columns" unique_id=715671526]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock8/Inset/Columns" unique_id=236629649]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock8/Inset/Columns/TotalChange" unique_id=1372294235]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock8/Inset/Columns/TotalChange" unique_id=478525654]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock8/Inset/Columns" unique_id=911723590]
 custom_minimum_size = Vector2(84, 32)
@@ -1191,28 +1236,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock9/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock9/Inset/Columns" unique_id=1157482334]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock9/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock9/Inset/Columns/DailyChange" unique_id=1388354124]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock9/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock9/Inset/Columns/DailyChange" unique_id=136868582]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock9/Inset/Columns" unique_id=1127406286]
+[node name="Owned" type="Label" parent="Rows/Stock9/Inset/Columns" unique_id=1127406286]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -1221,20 +1266,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock9/Inset/Columns" unique_id=768253264]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock9/Inset/Columns" unique_id=1356913631]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock9/Inset/Columns/TotalChange" unique_id=1434382521]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock9/Inset/Columns/TotalChange" unique_id=431783350]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock9/Inset/Columns" unique_id=613944436]
 custom_minimum_size = Vector2(84, 32)
@@ -1294,28 +1345,28 @@ text = "100.00"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock10/Inset/Columns"]
+[node name="DailyChange" type="VBoxContainer" parent="Rows/Stock10/Inset/Columns" unique_id=1145859161]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 0
 tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
 
-[node name="Amount" type="Label" parent="Rows/Stock10/Inset/Columns/DailyChange"]
+[node name="Amount" type="Label" parent="Rows/Stock10/Inset/Columns/DailyChange" unique_id=374358301]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "— $0.00"
 horizontal_alignment = 2
 
-[node name="Percent" type="Label" parent="Rows/Stock10/Inset/Columns/DailyChange"]
+[node name="Percent" type="Label" parent="Rows/Stock10/Inset/Columns/DailyChange" unique_id=2127243702]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
 theme_override_font_sizes/font_size = 14
 text = "0.00%"
 horizontal_alignment = 2
 
-[node name="ValueOwned" type="Label" parent="Rows/Stock10/Inset/Columns" unique_id=1235529193]
+[node name="Owned" type="Label" parent="Rows/Stock10/Inset/Columns" unique_id=1235529193]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -1324,20 +1375,26 @@ text = "0.00 (0)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Change" type="Label" parent="Rows/Stock10/Inset/Columns" unique_id=2094615788]
-custom_minimum_size = Vector2(150, 0)
+[node name="TotalChange" type="VBoxContainer" parent="Rows/Stock10/Inset/Columns" unique_id=576317105]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-tooltip_text = "Change today: no change"
+size_flags_vertical = 4
+tooltip_text = "Change since today's opening price"
+theme_override_constants/separation = 0
+
+[node name="Amount" type="Label" parent="Rows/Stock10/Inset/Columns/TotalChange" unique_id=1085044532]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
-theme_override_font_sizes/font_size = 16
-text = "— $0.00 (0.00%)"
+theme_override_font_sizes/font_size = 14
+text = "— $0.00"
 horizontal_alignment = 2
-vertical_alignment = 1
-metadata/increase_glyph = "▲"
-metadata/unchanged_glyph = "—"
-metadata/decrease_glyph = "▼"
-metadata/increase_color = Color(0.35, 0.85, 0.55, 1)
-metadata/decrease_color = Color(1, 0.4, 0.4, 1)
+
+[node name="Percent" type="Label" parent="Rows/Stock10/Inset/Columns/TotalChange" unique_id=496482676]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.83, 0.86, 0.89, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.00%"
+horizontal_alignment = 2
 
 [node name="Buy" type="Button" parent="Rows/Stock10/Inset/Columns" unique_id=2140920611]
 custom_minimum_size = Vector2(84, 32)
@@ -1414,6 +1471,7 @@ text = "News"
 visible = false
 z_index = 1
 layout_mode = 1
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -1422,6 +1480,8 @@ offset_left = -340.0
 offset_top = -155.0
 offset_right = 340.0
 offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("Trade_panel")
 
 [node name="Rows" type="VBoxContainer" parent="BuySell" unique_id=424171971]
@@ -1431,11 +1491,11 @@ theme_override_constants/separation = 16
 [node name="StockName" type="Label" parent="BuySell/Rows" unique_id=21050152]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_fonts/font = ExtResource("2_medium")
 theme_override_font_sizes/font_size = 30
 text = "Stock Name"
 horizontal_alignment = 1
-theme_override_fonts/font = ExtResource("2_medium")
-theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 
 [node name="OwnedPrice" type="PanelContainer" parent="BuySell/Rows" unique_id=283356565]
 layout_mode = 2
@@ -1448,18 +1508,18 @@ theme_override_constants/separation = 16
 [node name="Owned" type="Label" parent="BuySell/Rows/OwnedPrice/OwnedPriceColumns" unique_id=1405988108]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 theme_override_font_sizes/font_size = 20
 text = "Owned: 0"
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 
 [node name="Price" type="Label" parent="BuySell/Rows/OwnedPrice/OwnedPriceColumns" unique_id=1712257315]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 theme_override_font_sizes/font_size = 20
 text = "Price: 0.00"
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 
 [node name="BuySellColumns" type="HBoxContainer" parent="BuySell/Rows" unique_id=586594642]
 layout_mode = 2
@@ -1492,39 +1552,42 @@ theme_override_constants/separation = 16
 layout_mode = 2
 
 [node name="-" type="Button" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset" unique_id=1742163669]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "-"
+process_mode = 3
 custom_minimum_size = Vector2(52, 44)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("Trade_control")
-theme_override_styles/hover = SubResource("Trade_control")
 theme_override_styles/pressed = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_control")
+text = "-"
 
 [node name="Inset2" type="MarginContainer" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns" unique_id=793277658]
 layout_mode = 2
 
 [node name="Quantity" type="LineEdit" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset2" unique_id=1034795498]
+process_mode = 3
+custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Trade_control")
 text = "0"
 alignment = 1
-custom_minimum_size = Vector2(160, 44)
-theme_override_styles/normal = SubResource("Trade_control")
-theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 
 [node name="Inset3" type="MarginContainer" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns" unique_id=1381349515]
 layout_mode = 2
 
 [node name="+" type="Button" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset3" unique_id=703683591]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "+"
+process_mode = 3
 custom_minimum_size = Vector2(52, 44)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("Trade_control")
-theme_override_styles/hover = SubResource("Trade_control")
 theme_override_styles/pressed = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_control")
+text = "+"
 
 [node name="Inset3" type="MarginContainer" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows" unique_id=822448677]
 layout_mode = 2
@@ -1537,27 +1600,29 @@ theme_override_constants/separation = 16
 layout_mode = 2
 
 [node name="Reset" type="Button" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset3/ResetMax/Inset" unique_id=999070926]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Reset"
+process_mode = 3
 custom_minimum_size = Vector2(124, 44)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("Trade_control")
-theme_override_styles/hover = SubResource("Trade_control")
 theme_override_styles/pressed = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_control")
+text = "Reset"
 
 [node name="Inset2" type="MarginContainer" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset3/ResetMax" unique_id=1138437174]
 layout_mode = 2
 
 [node name="Max" type="Button" parent="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset3/ResetMax/Inset2" unique_id=553709916]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Max"
+process_mode = 3
 custom_minimum_size = Vector2(124, 44)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("Trade_control")
-theme_override_styles/hover = SubResource("Trade_control")
 theme_override_styles/pressed = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_control")
+text = "Max"
 
 [node name="Inset2" type="MarginContainer" parent="BuySell/Rows/BuySellColumns" unique_id=1464811344]
 layout_mode = 2
@@ -1570,27 +1635,29 @@ theme_override_constants/separation = 16
 layout_mode = 2
 
 [node name="BuySell" type="Button" parent="BuySell/Rows/BuySellColumns/Inset2/BuySellCancel/Inset" unique_id=319445164]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Buy/Sell"
+process_mode = 3
 custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("Buy_button")
-theme_override_styles/hover = SubResource("Buy_button")
 theme_override_styles/pressed = SubResource("Buy_button")
+theme_override_styles/hover = SubResource("Buy_button")
+text = "Buy/Sell"
 
 [node name="Inset2" type="MarginContainer" parent="BuySell/Rows/BuySellColumns/Inset2/BuySellCancel" unique_id=1850764441]
 layout_mode = 2
 
 [node name="Cancel" type="Button" parent="BuySell/Rows/BuySellColumns/Inset2/BuySellCancel/Inset2" unique_id=1440801700]
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "Cancel"
+process_mode = 3
 custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("Trade_control")
-theme_override_styles/hover = SubResource("Trade_control")
 theme_override_styles/pressed = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_control")
+text = "Cancel"
 
 [node name="News" type="VBoxContainer" parent="." unique_id=2080191621]
 visible = false
@@ -1601,7 +1668,8 @@ offset_right = 1142.0
 offset_bottom = 690.0
 
 [node name="PanelContainer" type="PanelContainer" parent="News" unique_id=1049107225]
-custom_minimum_size = Vector2(0, 125)
+visible = false
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_853uu")
 
@@ -1626,7 +1694,8 @@ theme_override_font_sizes/font_size = 23
 text = "Movie Theaters Sued for Copyright Infringement Over Insufficient Licensing Fees"
 
 [node name="PanelContainer2" type="PanelContainer" parent="News" unique_id=48667190]
-custom_minimum_size = Vector2(0, 125)
+visible = false
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dudgn")
 
@@ -1651,7 +1720,8 @@ theme_override_font_sizes/font_size = 23
 text = "Health Officials Investigate Restaurants Over Contaminated Meat Allegations"
 
 [node name="PanelContainer3" type="PanelContainer" parent="News" unique_id=1627881577]
-custom_minimum_size = Vector2(0, 125)
+visible = false
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_853uu")
 
@@ -1676,7 +1746,8 @@ theme_override_font_sizes/font_size = 23
 text = "Government Cracks Down on Teen Social Media Use with New Restrictions"
 
 [node name="PanelContainer4" type="PanelContainer" parent="News" unique_id=732601174]
-custom_minimum_size = Vector2(0, 125)
+visible = false
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dudgn")
 
@@ -1701,7 +1772,34 @@ theme_override_font_sizes/font_size = 23
 text = "SCIENTISTS FOUND THAT RAISING GAS PRICES ARE CAUSING WARS!!!
 NOT THE OTHER WAY AROUND!!!"
 
-[node name="NewsBackdrop" type="ColorRect" parent="."]
+[node name="PanelContainer5" type="PanelContainer" parent="News" unique_id=1102241639]
+visible = false
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dudgn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="News/PanelContainer5" unique_id=1973725481]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="News/PanelContainer5/HBoxContainer" unique_id=1390603710]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+
+[node name="Label" type="Label" parent="News/PanelContainer5/HBoxContainer/MarginContainer" unique_id=1754179840]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Source
+C"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="News/PanelContainer5/HBoxContainer" unique_id=1967324725]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "SCIENTISTS FOUND THAT RAISING GAS PRICES ARE CAUSING WARS!!!
+NOT THE OTHER WAY AROUND!!!"
+
+[node name="NewsBackdrop" type="ColorRect" parent="." unique_id=1424536898]
 visible = false
 z_index = 2
 layout_mode = 1
@@ -1710,13 +1808,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 color = Color(0, 0, 0, 0.45)
 
-[node name="BreakingNews" type="PanelContainer" parent="."]
+[node name="BreakingNews" type="PanelContainer" parent="." unique_id=1604593743]
 visible = false
 z_index = 3
 layout_mode = 1
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -1725,53 +1823,56 @@ offset_left = -340.0
 offset_top = -155.0
 offset_right = 340.0
 offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("Trade_panel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="BreakingNews"]
+[node name="VBoxContainer" type="VBoxContainer" parent="BreakingNews" unique_id=966918791]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="HBoxContainer" type="HBoxContainer" parent="BreakingNews/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="BreakingNews/VBoxContainer" unique_id=1583166664]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="MarginContainer" type="MarginContainer" parent="BreakingNews/VBoxContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="BreakingNews/VBoxContainer/HBoxContainer" unique_id=1943079598]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="BreakingNews/VBoxContainer/HBoxContainer/MarginContainer"]
+[node name="Label" type="Label" parent="BreakingNews/VBoxContainer/HBoxContainer/MarginContainer" unique_id=1895753005]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_medium")
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_fonts/font = ExtResource("2_medium")
 theme_override_font_sizes/font_size = 30
 text = "Breaking News"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="BreakingNews/VBoxContainer/HBoxContainer"]
+[node name="Button" type="Button" parent="BreakingNews/VBoxContainer/HBoxContainer" unique_id=212277532]
+process_mode = 3
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 size_flags_vertical = 4
+tooltip_text = "Close news"
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("Trade_control")
-theme_override_styles/hover = SubResource("Trade_control")
 theme_override_styles/pressed = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_control")
 text = "×"
-tooltip_text = "Close news"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="BreakingNews/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="BreakingNews/VBoxContainer" unique_id=883353229]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="MarginContainer" type="MarginContainer" parent="BreakingNews/VBoxContainer/HBoxContainer2"]
+[node name="MarginContainer" type="MarginContainer" parent="BreakingNews/VBoxContainer/HBoxContainer2" unique_id=52900891]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer"]
+[node name="Label" type="Label" parent="BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=1217757293]
 custom_minimum_size = Vector2(112, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_medium")
 theme_override_colors/font_color = Color(0.4, 0.8, 0.72, 1)
+theme_override_fonts/font = ExtResource("2_medium")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("Trade_summary")
 text = "Source
@@ -1779,11 +1880,11 @@ A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="BreakingNews/VBoxContainer/HBoxContainer2"]
+[node name="MarginContainer2" type="MarginContainer" parent="BreakingNews/VBoxContainer/HBoxContainer2" unique_id=406937028]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer2"]
+[node name="Label" type="Label" parent="BreakingNews/VBoxContainer/HBoxContainer2/MarginContainer2" unique_id=379702160]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
@@ -1792,4 +1893,83 @@ text = "Movie Theaters Sued for Copyright Infringement Over Insufficient Licensi
 vertical_alignment = 1
 autowrap_mode = 3
 
-[connection signal="editing_toggled" from="BuySell/Rows/BuySellColumns/Inset/QuantityRows/Inset2/QuantityColumns/Inset2/Quantity" to="." method="set_buy_sell_incr"]
+[node name="MenuButton" type="Button" parent="." unique_id=708654200]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -60.0
+offset_right = -32.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Session menu"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "☰"
+
+[node name="SessionMenu" type="PopupPanel" parent="." unique_id=1618455161]
+oversampling_override = 1.0
+size = Vector2i(380, 330)
+exclusive = true
+theme_override_styles/panel = SubResource("Trade_panel")
+
+[node name="Options" type="VBoxContainer" parent="SessionMenu" unique_id=1715668431]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 28.0
+offset_right = 352.0
+offset_bottom = 302.0
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="SessionMenu/Options" unique_id=67449784]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_medium")
+theme_override_font_sizes/font_size = 26
+text = "Session menu"
+
+[node name="Save" type="Button" parent="SessionMenu/Options" unique_id=1927625968]
+process_mode = 3
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "Save"
+
+[node name="Exit" type="Button" parent="SessionMenu/Options" unique_id=1357894946]
+process_mode = 3
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "Exit to Start Screen"
+
+[node name="Resume" type="Button" parent="SessionMenu/Options" unique_id=43428827]
+process_mode = 3
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Trade_control")
+theme_override_styles/hover = SubResource("Trade_summary")
+text = "Resume"
+
+[node name="Status" type="Label" parent="SessionMenu/Options" unique_id=1512386680]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="TradeSound" type="AudioStreamPlayer" parent="." unique_id=743585451]
+process_mode = 3
+stream = ExtResource("trade_sound")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1363755185]
+process_mode = 3
+script = ExtResource("background_music")
