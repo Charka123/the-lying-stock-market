@@ -1,5 +1,7 @@
 extends RefCounted
 
+class_name ui_sound
+
 # Keep short UI sounds alive when a button changes scenes.
 static func play(tree: SceneTree, stream: AudioStream) -> void:
 	var player := AudioStreamPlayer.new()

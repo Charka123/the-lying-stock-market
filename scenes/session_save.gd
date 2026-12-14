@@ -1,5 +1,7 @@
 extends RefCounted
 
+class_name session_save
+
 const PATH: String = "user://session.cfg"
 
 static func write(state: Dictionary, path: String = PATH) -> Error:

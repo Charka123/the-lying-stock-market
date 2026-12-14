@@ -40,8 +40,8 @@ static var false_sources: Array[Source]
 static var news: Array[Array] = []
 
 const NUM_STOCKS: int = 10
-const NUM_NEWS_PANELS: int = 4
-const NEWS_TIMES: Array[int] = [30, 90, 150, 240]
+const NUM_NEWS_PANELS: int = 5
+const NEWS_TIMES: Array[int] = [1, 2, 3, 4, 5]
 
 enum Action {BUY, SELL}
 enum Source {A, B, C, D, E}
@@ -73,7 +73,7 @@ static func init(_tree: SceneTree) -> void:
 	# 2-5.
 	var rolled_true_indices: Array[int]
 	var rolled_false_indices: Array[int]
-	for i: int in range(3):
+	for i: int in range(4):
 		var entry: Array = [null, null, null, null]
 		if randf_range(0, 1) < 0.25: # False source
 			entry[2] = SourceType.FALSE

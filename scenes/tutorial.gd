@@ -566,10 +566,10 @@ func _start_new_session() -> void:
 	if get_tree().has_meta("session_to_load"):
 		get_tree().remove_meta("session_to_load")
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/stock_list.tscn")
+	scene_manager.switch_scene(scene_manager.SceneName.MAIN)
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/start_screen.tscn")
+	scene_manager.switch_scene(scene_manager.SceneName.START)
 
 func _play_dialogue_click() -> void:
 	UISound.play(get_tree(), CLICK_SOUND)

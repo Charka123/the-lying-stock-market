@@ -9,7 +9,7 @@ static func main_to_buy_sell(action: globals.Action, i: int) -> void:
 	stats.curr_stock_idx = i
 	stats.buy_sell_incr = stats.num_stocks_owned[i] if action == globals.Action.SELL else 0
 	
-	main_ui.hide(true)
+	main_ui._hide(true)
 	buy_sell_ui.show()
 
 static func buy_sell_to_main() -> void:
@@ -17,16 +17,16 @@ static func buy_sell_to_main() -> void:
 	
 	stats.curr_stock_idx = -1
 	
-	main_ui.show()
+	main_ui._show()
 	buy_sell_ui.hide()
 
 static func main_to_news() -> void:
-	main_ui.hide(false)
+	main_ui._hide(false)
 	news_ui.show()
 
 static func news_to_main() -> void:
 	news_ui.hide()
-	main_ui.show()
+	main_ui._show()
 
 # Using code to initialize signals rather than initializing them in the signals tab for less tediousness.
 static func init(stock_list: Control) -> void:
@@ -48,3 +48,9 @@ static func init(stock_list: Control) -> void:
 	main_ui.market_button.pressed.connect(Callable(stock_list.get_node('Signals'), 'news_to_main'))
 	
 	breaking_news_ui.close_button.pressed.connect(Callable(stock_list.get_node('BreakingNewsUI'), '_hide'))
+	
+	main_ui.menu_button.pressed.connect(Callable(stock_list.get_node('MainUI'), 'open_session_menu'))
+	main_ui.session_menu.popup_hide.connect(Callable(stock_list.get_node('MainUI'), 'close_session_menu'))
+	main_ui.session_save_button.pressed.connect(Callable(stock_list.get_node('MainUI'), 'save_session'))
+	main_ui.session_exit_button.pressed.connect(Callable(stock_list.get_node('MainUI'), 'exit_to_start'))
+	main_ui.session_resume_button.pressed.connect(stock_list.get_node('SessionMenu').hide)

@@ -2,6 +2,9 @@ extends Control
 
 class_name breaking_news_ui
 
+const NEWS_SOUND = preload("res://assets/gamesound2.mp3")
+const CLICK_SOUND = preload("res://assets/gamesound3.mp3")
+
 static var news_backdrop: ColorRect
 
 static var root: PanelContainer
@@ -22,6 +25,7 @@ static func init(stock_list: Control) -> void:
 	message_label = root.get_node('VBoxContainer/HBoxContainer2/MarginContainer2/Label')
 
 static func _hide() -> void:
+	ui_sound.play(globals.tree, CLICK_SOUND)
 	root.hide()
 	news_backdrop.hide()
 	for button: Button in main_ui.buy_buttons + main_ui.sell_buttons:
@@ -31,6 +35,7 @@ static func _hide() -> void:
 	globals.tree.paused = stats.curr_stock_idx != -1
 
 static func _show(i: int) -> void:
+	ui_sound.play(globals.tree, NEWS_SOUND)
 	root.show()
 	news_backdrop.show()
 	globals.tree.paused = true
@@ -41,7 +46,7 @@ static func _show(i: int) -> void:
 	if news_ui.root.visible:
 		news_ui.panels[i].visible = true
 	set_source_label(i)
-	set_message_label(i)
+	message_label.text = globals.news[i][1]
 	close_button.grab_focus()
 
 static func set_source_label(i: int) -> void:
@@ -56,6 +61,3 @@ static func set_source_label(i: int) -> void:
 			source_label.text = 'Source\nD'
 		globals.Source.E:
 			source_label.text = 'Source\nE'
-
-static func set_message_label(i: int) -> void:
-	message_label.text = globals.news[i][1]

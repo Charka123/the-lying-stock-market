@@ -18,6 +18,8 @@ static func init(_root: VBoxContainer) -> void:
 
 static func hide() -> void:
 	root.visible = false
+	
+	stats.is_news = false
 
 static func show() -> void:
 	root.visible = true
@@ -25,6 +27,8 @@ static func show() -> void:
 	for i: int in range(globals.NUM_NEWS_PANELS):
 		if main_ui.progress_bar.value >= globals.NEWS_TIMES[i]:
 			panels[i].visible = true
+	
+	stats.is_news = true
 
 static func update(i: int) -> void:
 	match globals.news[i][0]:

@@ -1,3 +1,5 @@
+extends Control
+
 class_name main_ui
 
 static var price_label: Label
@@ -26,6 +28,14 @@ static var navigation: VBoxContainer
 
 static var market_button: Button
 static var news_button: Button
+
+static var menu_button: Button
+
+static var session_menu: PopupPanel
+static var session_save_button: Button
+static var session_exit_button: Button
+static var session_resume_button: Button
+static var session_status_label: Label
 
 static func init(stock_list: Control) -> void:
 	price_label = stock_list.get_node('Background/Price')
@@ -57,14 +67,22 @@ static func init(stock_list: Control) -> void:
 	
 	market_button = navigation.get_node('Market')
 	news_button = navigation.get_node('News')
+	
+	menu_button = stock_list.get_node('MenuButton')
+	
+	session_menu = stock_list.get_node('SessionMenu')
+	session_save_button = session_menu.get_node('Options/Save')
+	session_exit_button = session_menu.get_node('Options/Exit')
+	session_resume_button = session_menu.get_node('Options/Resume')
+	session_status_label = session_menu.get_node('Options/Status')
 
-static func hide(hide_navigation: bool) -> void:
+static func _hide(hide_navigation: bool) -> void:
 	price_label.visible = false
 	value_owned_label.visible = false
 	rows.visible = false
 	navigation.visible = not hide_navigation
 
-static func show() -> void:
+static func _show() -> void:
 	price_label.visible = true
 	value_owned_label.visible = true
 	rows.visible = true
@@ -103,3 +121,44 @@ static func update() -> void:
 	cash_label.text = format.cents_to_str(stats.cash, true)
 	assets_label.text = format.cents_to_str(stats.total_asset_value, true)
 	net_worth_label.text = format.cents_to_str(stats.cash + stats.total_asset_value, true)
+
+static func open_session_menu() -> void:
+	if stats.curr_stock_idx != -1 or breaking_news_ui.root.visible:
+		return
+	session_menu.popup_centered()
+	session_status_label.text = ""
+	globals.tree.paused = true
+
+static func close_session_menu() -> void:
+	globals.tree.paused = stats.curr_stock_idx != -1 or breaking_news_ui.root.visible
+
+static func hide_session_menu() -> void:
+	session_menu.hide()
+	close_session_menu()
+
+static func save_session() -> void:
+	var state: Dictionary = {
+		"version": 1, "money": stats.cash, "progress": progress_bar.value,
+		"stock_prices": globals.stock_prices, "num_stocks_owned": stats.num_stocks_owned,
+		"amount_invested": stats.amount_invested, "bias": globals.bias,
+		"day_open_prices": globals.day_open_prices, "is_news": stats.is_news,
+	}
+	var error: Error = session_save.write(state)
+	session_status_label.text = "Session saved." if error == OK else "Could not save session. Please try again."
+
+static func exit_to_start() -> void:
+	session_menu.hide()
+	globals.tree.paused = false
+	scene_manager.switch_scene(scene_manager.SceneName.START)
+
+static func restore_session(state: Dictionary) -> void:
+	globals.stock_prices.assign(state.stock_prices)
+	stats.num_stocks_owned.assign(state.num_stocks_owned)
+	stats.amount_invested.assign(state.amount_invested)
+	globals.bias.assign(state.bias)
+	globals.day_open_prices.assign(state.day_open_prices)
+	stats.cash = int(state.money)
+	progress_bar.value = state.progress
+	stats.set_stock_prices(false)
+	if state.get("is_news", false):
+		signals.main_to_news()

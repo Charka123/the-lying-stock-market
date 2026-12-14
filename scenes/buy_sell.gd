@@ -2,6 +2,8 @@ extends Control
 
 class_name buy_sell
 
+static var trade_sound: AudioStreamPlayer
+
 static func set_quantity_text_field_and_total_cost() -> void:
 	buy_sell_ui.quantity_text_field.text = str(stats.buy_sell_incr)
 	stats.total_cost = stats.buy_sell_incr * globals.stock_prices[stats.curr_stock_idx]
@@ -46,13 +48,22 @@ static func _max() -> void:
 	set_quantity_text_field_and_total_cost()
 
 static func confirm() -> void:
+	if stats.curr_stock_idx < 0 or stats.buy_sell_incr <= 0:
+		return
+	if stats.curr_action == globals.Action.SELL and stats.buy_sell_incr > stats.num_stocks_owned[stats.curr_stock_idx]:
+		return
 	if stats.curr_action == globals.Action.BUY and stats.buy_sell_incr * globals.stock_prices[stats.curr_stock_idx] <= stats.cash:
 		stats.cash -= stats.buy_sell_incr * globals.stock_prices[stats.curr_stock_idx]
 		stats.num_stocks_owned[stats.curr_stock_idx] += stats.buy_sell_incr
 		stats.amount_invested[stats.curr_stock_idx] += stats.buy_sell_incr * globals.stock_prices[stats.curr_stock_idx]
+		trade_sound.play()
 		signals.buy_sell_to_main()
 	elif stats.curr_action == globals.Action.SELL:
 		stats.cash += stats.buy_sell_incr * globals.stock_prices[stats.curr_stock_idx]
 		stats.amount_invested[stats.curr_stock_idx] = int(stats.amount_invested[stats.curr_stock_idx] * (1 - float(stats.buy_sell_incr) / stats.num_stocks_owned[stats.curr_stock_idx]))
 		stats.num_stocks_owned[stats.curr_stock_idx] -= stats.buy_sell_incr
+		trade_sound.play()
 		signals.buy_sell_to_main()
+
+static func init(_trade_sound: AudioStreamPlayer) -> void:
+	trade_sound = _trade_sound

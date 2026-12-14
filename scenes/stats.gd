@@ -31,6 +31,9 @@ static var buy_sell_incr: int = 0
 # Total cost of buying/profit of selling specified amount of shares.
 static var total_cost: int = 0
 
+# True if player is on the news tab, false otherwise.
+static var is_news: bool = false
+
 static func get_total_asset_value() -> int:
 	var total: int = 0
 	for i: int in range(globals.NUM_STOCKS):
@@ -38,14 +41,16 @@ static func get_total_asset_value() -> int:
 	return total
 
 # Sets the stock prices for the current second and updates affected statistics.
-static func set_stock_prices() -> void:
+static func set_stock_prices(advance_prices: bool = true) -> void:
 	for i: int in range(globals.NUM_STOCKS):
 		# Random float between -0.01 and 0.01, both inclusive. This effectively
 		# causes a maximum change of 1% (both positive and negative) each
 		# second, except for when news incidents come in.
 		var r: float = randf_range(-0.01, 0.01)
 		
-		globals.stock_prices[i] = int(globals.stock_prices[i] * (1 + r + globals.bias[i] / 100))
+		if advance_prices:
+			globals.stock_prices[i] = int(globals.stock_prices[i] * (1 + r + globals.bias[i] / 100))
+		
 		globals.daily_change_amounts[i] = globals.stock_prices[i] - globals.day_open_prices[i]
 		globals.daily_change_percentages[i] = 100.0 * globals.daily_change_amounts[i] / globals.day_open_prices[i] if globals.day_open_prices[i] > 0 else 0.0
 		

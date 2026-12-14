@@ -2,6 +2,11 @@ extends Control
 
 class_name main
 
+static func news_message(i: int) -> void:
+	breaking_news_ui._show(i)
+	news_ui.update(i)
+	bias_timer.execute(i)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -9,13 +14,19 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
 	globals.init(get_tree())
-	main_ui.init($'..')
-	buy_sell_ui.init($'../BuySell')
-	news_ui.init($'../News')
-	breaking_news_ui.init($'..')
-	signals.init($'..')
+	main_ui.init($'.')
+	buy_sell_ui.init($'BuySell')
+	buy_sell.init($TradeSound)
+	news_ui.init($'News')
+	breaking_news_ui.init($'.')
+	signals.init($'.')
 	
-	while(true):
+	if get_tree().has_meta("session_to_load"):
+		var state: Dictionary = get_tree().get_meta("session_to_load")
+		get_tree().remove_meta("session_to_load")
+		main_ui.restore_session(state)
+	
+	while true:
 		await globals.tree.create_timer(1.0, false).timeout
 		if not main_ui.progress_bar.value >= main_ui.progress_bar.max_value:
 			main_ui.progress_bar.value += 1.0
@@ -23,19 +34,6 @@ func _ready() -> void:
 			main_ui.update()
 			bias_timer.update()
 			
-			if main_ui.progress_bar.value == globals.NEWS_TIMES[0]:
-				breaking_news_ui._show(0)
-				news_ui.update(0)
-				bias_timer.execute(0)
-			if main_ui.progress_bar.value == globals.NEWS_TIMES[1]:
-				breaking_news_ui._show(1)
-				news_ui.update(1)
-				bias_timer.execute(1)
-			if main_ui.progress_bar.value == globals.NEWS_TIMES[2]:
-				breaking_news_ui._show(2)
-				news_ui.update(2)
-				bias_timer.execute(2)
-			if main_ui.progress_bar.value == globals.NEWS_TIMES[3]:
-				breaking_news_ui._show(3)
-				news_ui.update(3)
-				bias_timer.execute(3)
+			for i: int in range(globals.NEWS_TIMES.size()):
+				if main_ui.progress_bar.value == globals.NEWS_TIMES[i]:
+					news_message(i)
